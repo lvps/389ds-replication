@@ -1,0 +1,11 @@
+---
+- name: Restart local 389ds
+  ansible.builtin.service:
+    name: dirsrv@{{ dirsrv_serverid }}
+    state: restarted
+
+- name: Restart remote consumer 389ds
+  ansible.builtin.service:
+    name: dirsrv@{{ dirsrv_serverid }}
+    state: restarted
+  delegate_to: "{{ dirsrv_consumer_uri | urlsplit('hostname') }}"
